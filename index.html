@@ -1,0 +1,83 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="X-UA-Compatible" content="IE=edge">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>New Message</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap">
+</head>
+<body>
+    <!-- card -->
+    <div class="container">
+        <div class="valentines">
+            <div class="envelope">
+                <div class="card">
+                    <div class="text">
+                        Will you <br> be my Valentines?
+                    </div>
+                </div>
+            </div>
+            <div class="front"></div>
+            <!-- hearts -->
+            <div class="hearts"></div>
+        </div>
+     <!-- buttons -->
+    <div class="button">
+        <a href="yes.html" class="btn-link">
+        <button id="Yes">Yes</button>
+        </a>
+        <a href="no.html" class="btn-link">
+        <button id="No">No</button>
+        </a>
+    </div>
+</div>
+<!-- js -->
+<script>
+  const valentines = document.querySelector(".valentines");
+  const heartsContainer = document.querySelector(".hearts");
+
+  let heartInterval;
+
+  function createHeart(){
+    const heart = document.createElement("span");
+    heart.classList.add("heart-float");
+    heart.innerHTML = "❤";
+
+    const x = Math.random() * 60 - 30;
+    heart.style.setProperty("--x", `${x}px`);
+
+    heartsContainer.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 3000);
+  }
+
+  function startHearts(){
+    if (!heartInterval){
+      heartInterval = setInterval(createHeart, 400);
+    }
+  }
+
+  function stopHearts(){
+    clearInterval(heartInterval);
+    heartInterval = null;
+  }
+
+  // Desktop
+  valentines.addEventListener("mouseenter", startHearts);
+  valentines.addEventListener("mouseleave", stopHearts);
+
+  // Mobile
+  valentines.addEventListener("click", () => {
+    valentines.classList.toggle("open");
+
+    if (valentines.classList.contains("open")){
+      startHearts();
+    } else {
+      stopHearts();
+    }
+  });
+</script>
+</body>
+</html>

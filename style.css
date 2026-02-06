@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+
+*{
+
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+    display: grid;
+    place-items: center;
+    background: #fae1dd;
+    overflow: hidden;
+}
+
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    position: relative;
+}
+/* Envelope animation */
+.valentines {
+    position: relative;
+    cursor: pointer;
+    animation: up 3s linear infinite;
+    margin-bottom: 120px; 
+}
+/* Envelope */
+.envelope {
+    position: relative;
+    width: 300px;
+    height: 200px;
+    background: #f08080;
+    display: grid;
+    place-items: center;
+}
+
+.envelope::before {
+    content: '';
+    position: absolute;
+    width: 212px;
+    height: 212px;
+    background: #f08080;
+    transform: rotate(45deg);
+    top: -105px;
+    left: 44px;
+    border-radius: 30px 0 0 0;
+}
+
+.front {
+    position: absolute;
+    border-right: 180px solid #f4978e;
+    border-top: 95px solid transparent;
+    border-bottom: 100px solid transparent;
+    left: 120px;
+    top: 5px;
+    width: 0;
+    height: 0;
+    z-index: 10;
+}
+
+.front::before {
+    content: '';
+    position: absolute;
+    border-left: 300px solid #fda996;
+    border-top: 195px solid transparent;
+    left: -120px;
+    top: -95px;
+}
+
+.card {
+    position: relative;
+    width: 250px;
+    height: 180px;
+    background: #fff;
+    border-radius: 2px;
+    display: grid;
+    place-items: center;
+    transition: 1s;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border: 2px dashed #003049;
+}
+
+.valentines:hover .card {
+    transform: translateY(-100px);
+}
+
+.card .text {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 28px;
+    text-align: center;
+    line-height: 25px;
+    color: #003049;
+}
+/* Buttons */
+.button {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+}
+
+.button button {
+    font-weight: 800;
+    background-color: #d9534f;
+    border: 2px solid #d9534f;
+    border-radius: 10px;
+    color: #fff;
+    font-size: 14px;
+    text-transform: uppercase;
+    padding: 10px 20px;
+    min-width: 120px;
+    cursor: pointer;
+    transition: all 0.15s ease;
+}
+
+.button button:hover {
+    background-color: transparent;
+    color: #fff;
+    transform: translateY(-2px);
+}
+
+.hearts {
+    position: absolute;
+    left: 50%;
+    top: 40%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    opacity: 0;
+}
+/* hearts visible when card opens */
+.valentines:hover .hearts {
+    opacity: 1;
+}
+
+.valentines.open .card {
+  transform: translateY(-100px);
+}
+
+.valentines.open .hearts {
+  opacity: 1;
+}
+
+.heart-float {
+    position: absolute;
+    color: #d9534f;
+    font-size: 18px;
+    animation: floatUp 3s linear forwards;
+}
+
+@keyframes floatUp {
+  0%{
+    transform: translate(0, 0) scale(1);
+    opacity: 1;
+  }
+  100%{
+    transform: translate(var(--x), -120px) scale(1.4);
+    opacity: 0;
+  }
+}
+/* Floating animation */
+@keyframes up {
+    0%, 100%{
+        transform: translateY(0);
+    }
+    50%{
+        transform: translateY(-30px);
+    }
+}
+/* Shadow under envelope */
+.valentines::before {
+    content: '';
+    position: absolute;
+    width: 330px;
+    height: 25px;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, .3);
+    top: 265px;
+    left: -15px;
+    animation: scale 3s linear infinite;
+}
+/* Shadow animation */
+@keyframes scale {
+    0%, 100%{
+        transform: scaleX(1);
+    }
+    50%{
+        transform: scaleX(.85);
+    }
+}
